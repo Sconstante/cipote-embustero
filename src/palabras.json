@@ -2,154 +2,150 @@
   "Verbos": [
     "Bailar", "Roncar", "Cocinar", "Mentir", "Barrer", "Nadar", "Chismosear", "Madrugar",
     "Regatear", "Coquetear", "Estornudar", "Manejar", "Pescar", "Llorar", "Abrazar", "Besar",
-    "Trasnochar", "Tejer", "Sudar", "Escribir", "Cantar", "Correr", "Soñar", "Planchar",
-    "Bostezar", "Aplaudir", "Pelear", "Ahorrar", "Brincar", "Enamorarse", "Brindar", "Estudiar",
-    "Rezar", "Susurrar", "Trabajar", "Viajar", "Votar", "Gritar", "Perdonar", "Esconderse",
-    "Masticar", "Silbar", "Afeitarse", "Peinarse", "Bañarse"
+    "Trasnochar", "Tejer", "Sudar", "Escribir", "Cantar", "Correr", "Soñar", "Planchar", "Bostezar",
+    "Aplaudir", "Pelear", "Ahorrar", "Brincar", "Enamorarse", "Brindar", "Estudiar", "Rezar",
+    "Susurrar", "Trabajar", "Viajar", "Votar", "Gritar", "Perdonar", "Esconderse", "Masticar",
+    "Silbar", "Afeitarse", "Peinarse", "Bañarse"
   ],
   "Ciudades y pueblos de Colombia": [
     "Barranquilla", "Cartagena", "Santa Marta", "Valledupar", "Montería", "Sincelejo", "Riohacha",
     "Bogotá", "Medellín", "Cali", "Bucaramanga", "Cúcuta", "Pereira", "Manizales", "Armenia",
     "Ibagué", "Neiva", "Pasto", "Popayán", "Villavicencio", "Tunja", "Leticia", "Quibdó",
-    "San Andrés", "Buenaventura", "Ciénaga", "Aracataca", "Mompox", "Magangué", "Lorica",
-    "Soledad", "Maicao", "San Basilio de Palenque", "Barrancabermeja", "Girardot",
-    "Villa de Leyva", "Guatapé", "Zipaquirá", "Melgar", "Salento", "Apartadó", "Tolú", "Yopal",
-    "Buga", "Puerto Colombia"
+    "San Andrés", "Buenaventura", "Aracataca", "Mompox", "Soledad", "Maicao",
+    "San Basilio de Palenque", "Barrancabermeja", "Girardot", "Villa de Leyva", "Guatapé",
+    "Zipaquirá", "Melgar", "Salento", "Tolú", "Puerto Colombia", "Coveñas", "Soacha", "Lorica"
   ],
   "Lugares para pasear": [
     "Parque Tayrona", "Castillo de San Felipe", "Ciudad Amurallada", "Sierra Nevada",
-    "Cabo de la Vela", "Islas del Rosario", "Malecón del Río", "Bocas de Ceniza",
-    "Ciudad Perdida", "Desierto de la Tatacoa", "Caño Cristales", "Valle del Cocora",
-    "Catedral de Sal", "Monserrate", "Eje Cafetero", "Río Magdalena", "El Amazonas",
-    "El Rodadero", "Taganga", "Minca", "Playa Blanca", "Estadio Metropolitano",
-    "Piedra del Peñol", "Barichara", "Torre Eiffel", "Estatua de la Libertad", "Machu Picchu",
-    "Muralla China", "Pirámides de Egipto", "Coliseo Romano", "Cristo Redentor", "Disney",
-    "Nueva York", "Miami", "Cancún", "Venecia", "Las Vegas", "Punta Cana", "El Vaticano",
-    "Canal de Panamá"
+    "Cabo de la Vela", "Islas del Rosario", "Malecón del Río", "Desierto de la Tatacoa",
+    "Caño Cristales", "Catedral de Sal", "Monserrate", "Eje Cafetero", "Río Magdalena",
+    "El Amazonas", "El Rodadero", "Playa Blanca", "Estadio Metropolitano", "Piedra del Peñol",
+    "Torre Eiffel", "Estatua de la Libertad", "Machu Picchu", "Muralla China",
+    "Pirámides de Egipto", "Coliseo Romano", "Cristo Redentor", "Disney", "Nueva York", "Miami",
+    "Cancún", "Venecia", "Las Vegas", "Punta Cana", "El Vaticano", "Canal de Panamá", "Playa",
+    "Zoológico", "Museo", "Cine", "Centro comercial", "Parque de diversiones", "Finca", "París"
   ],
   "Famosos de la costa": [
     "Shakira", "Gustavo Petro", "Gabriel García Márquez", "Carlos Vives", "Joe Arroyo",
     "Diomedes Díaz", "Silvestre Dangond", "El Pibe Valderrama", "Radamel Falcao", "Luis Díaz",
     "Sofía Vergara", "Édgar Rentería", "Kid Pambelé", "Totó la Momposina", "Rafael Escalona",
     "Kaleth Morales", "Martín Elías", "Jorge Celedón", "Checo Acosta", "Mr. Black",
-    "Kevin Flórez", "Juancho Rois", "Peter Manjarrés", "Teófilo Gutiérrez", "Carlos Bacca",
-    "Adriana Lucía", "Lisandro Meza", "Rafael Orozco", "Poncho Zuleta", "Iván Villazón",
-    "Patricia Teherán", "Happy Lora", "Esthercita Forero", "Alejo Durán", "Leandro Díaz",
-    "Beéle", "Ana del Castillo", "Álex Char", "Aída Victoria Merlano", "Elder Dayán Díaz",
-    "Jorge Oñate", "Alfredo Gutiérrez", "Miguel Borja"
+    "Peter Manjarrés", "Teófilo Gutiérrez", "Carlos Bacca", "Adriana Lucía", "Rafael Orozco",
+    "Poncho Zuleta", "Iván Villazón", "Beéle", "Ana del Castillo", "Álex Char",
+    "Aída Victoria Merlano", "Jorge Oñate", "Miguel Borja", "Andrea Valdiri", "Paulina Vega",
+    "Binomio de Oro"
   ],
   "Famosos de Colombia": [
     "Westcol", "Maluma", "Karol G", "J Balvin", "Feid", "Ryan Castro", "Blessd", "Juanes",
     "Fonseca", "Andrés Cepeda", "Nairo Quintana", "Egan Bernal", "Rigoberto Urán",
     "James Rodríguez", "Juan Guillermo Cuadrado", "David Ospina", "René Higuita",
-    "Faustino Asprilla", "Mariana Pajón", "Caterine Ibargüen", "Juan Pablo Montoya",
-    "Álvaro Uribe", "Juan Manuel Santos", "Iván Duque", "Claudia López", "Francia Márquez",
-    "Fernando Botero", "Jaime Garzón", "Amparo Grisales", "Margarita Rosa de Francisco",
-    "Andrés López", "Suso el Paspi", "La Liendra", "Epa Colombia", "Yina Calderón",
-    "Lina Tejeiro", "Darío Gómez", "Jorge Barón", "Carolina Cruz", "Paulina Vega",
-    "Simón Bolívar", "Policarpa Salavarrieta", "Yeison Jiménez", "Manuel Turizo",
-    "Sebastián Yatra", "Pacheco", "Linda Caicedo", "Greeicy Rendón"
+    "Faustino Asprilla", "Mariana Pajón", "Caterine Ibargüen", "Juan Pablo Montoya", "Álvaro Uribe",
+    "Juan Manuel Santos", "Iván Duque", "Claudia López", "Francia Márquez", "Fernando Botero",
+    "Jaime Garzón", "Amparo Grisales", "Margarita Rosa de Francisco", "Andrés López",
+    "Suso el Paspi", "La Liendra", "Epa Colombia", "Yina Calderón", "Lina Tejeiro", "Darío Gómez",
+    "Jorge Barón", "Carolina Cruz", "Simón Bolívar", "Policarpa Salavarrieta", "Yeison Jiménez",
+    "Manuel Turizo", "Sebastián Yatra", "Pacheco", "Linda Caicedo", "Greeicy Rendón"
   ],
   "Famosos del mundo": [
     "Lionel Messi", "Cristiano Ronaldo", "Diego Maradona", "Pelé", "Neymar", "Kylian Mbappé",
-    "Ronaldinho", "Michael Jordan", "Muhammad Ali", "Usain Bolt", "Rafael Nadal",
-    "Michael Jackson", "Bad Bunny", "Daddy Yankee", "Luis Miguel", "Juan Gabriel",
-    "Vicente Fernández", "Chayanne", "Marc Anthony", "Jennifer Lopez", "Celia Cruz",
-    "Héctor Lavoe", "Madonna", "Taylor Swift", "Rihanna", "Beyoncé", "Rosalía", "Elvis Presley",
-    "Freddie Mercury", "Cantinflas", "Chespirito", "Charles Chaplin", "Marilyn Monroe",
-    "Will Smith", "Leonardo DiCaprio", "Angelina Jolie", "Tom Cruise", "Donald Trump",
-    "Barack Obama", "Papa Francisco", "Reina Isabel II", "Nelson Mandela", "Fidel Castro",
-    "Hugo Chávez", "Elon Musk", "Bill Gates", "MrBeast", "Albert Einstein", "Frida Kahlo",
-    "Leonardo da Vinci", "Cristóbal Colón", "Cleopatra"
+    "Ronaldinho", "Michael Jordan", "Muhammad Ali", "Usain Bolt", "Rafael Nadal", "Michael Jackson",
+    "Bad Bunny", "Daddy Yankee", "Luis Miguel", "Juan Gabriel", "Vicente Fernández", "Chayanne",
+    "Marc Anthony", "Jennifer Lopez", "Celia Cruz", "Héctor Lavoe", "Madonna", "Taylor Swift",
+    "Rihanna", "Beyoncé", "Rosalía", "Elvis Presley", "Freddie Mercury", "Cantinflas", "Chespirito",
+    "Charles Chaplin", "Marilyn Monroe", "Will Smith", "Leonardo DiCaprio", "Angelina Jolie",
+    "Tom Cruise", "Donald Trump", "Barack Obama", "Papa Francisco", "Reina Isabel II",
+    "Nelson Mandela", "Fidel Castro", "Hugo Chávez", "Elon Musk", "Bill Gates", "MrBeast",
+    "Albert Einstein", "Frida Kahlo", "Leonardo da Vinci", "Cristóbal Colón", "Cleopatra"
   ],
   "Comida típica": [
-    "Arepa de huevo", "Butifarra", "Bollo de yuca", "Bollo limpio", "Carimañola", "Mote de queso",
-    "Sancocho", "Arroz de lisa", "Arroz con coco", "Pescado frito", "Patacón", "Suero costeño",
-    "Queso costeño", "Cayeye", "Cocadas", "Enyucado", "Cóctel de camarón", "Ceviche",
-    "Chicharrón", "Bandeja paisa", "Ajiaco", "Lechona", "Tamal", "Empanada", "Buñuelo",
-    "Pandebono", "Almojábana", "Natilla", "Changua", "Mondongo", "Fritanga", "Aguapanela",
-    "Raspao", "Agua de coco", "Jugo de corozo", "Mango con sal", "Tajadas", "Arroz con leche",
-    "Friche", "Hormigas culonas", "Chuzo desgranado", "Salchipapa", "Pastel de arroz",
-    "Alegrías de coco", "Fríjoles", "Lulada"
+    "Arepa de huevo", "Butifarra", "Bollo de yuca", "Carimañola", "Mote de queso", "Sancocho",
+    "Arroz con coco", "Pescado frito", "Patacón", "Suero costeño", "Queso costeño", "Cocadas",
+    "Cóctel de camarón", "Ceviche", "Chicharrón", "Bandeja paisa", "Ajiaco", "Lechona", "Tamal",
+    "Empanada", "Buñuelo", "Pandebono", "Almojábana", "Natilla", "Changua", "Mondongo", "Fritanga",
+    "Aguapanela", "Raspao", "Agua de coco", "Jugo de corozo", "Mango con sal", "Tajadas",
+    "Arroz con leche", "Hormigas culonas", "Salchipapa", "Pastel de arroz", "Fríjoles",
+    "Cayeye", "Enyucado",
+    "Arroz con pollo", "Chorizo", "Huevos pericos", "Yuca frita", "Mazorca", "Chocolate caliente",
+    "Lentejas"
   ],
   "Mecato, bebidas y marcas": [
     "Bon Bon Bum", "Chocoramo", "Kola Román", "Pony Malta", "Cerveza Águila", "Costeñita",
-    "Postobón", "Colombiana", "Aguardiente", "Ron Medellín", "Tres Esquinas", "Nucita",
-    "Chocolatina Jet", "Bocadillo", "Arequipe", "Papas Margarita", "Detodito", "Choclitos",
-    "Galletas Festival", "Saltín Noel", "Ducales", "Supercoco", "Boli", "Frutiño", "Milo", "Café Sello Rojo",
-    "Coca-Cola", "Juan Valdez", "Frisby", "El Corral", "Tiendas D1", "Éxito", "Olímpica",
-    "Rappi", "Nequi", "Avianca", "Servientrega", "Bancolombia", "Ramo", "Crem Helado",
-    "Manimoto", "Barrilete", "Vive 100", "Gansito"
+    "Postobón", "Colombiana", "Aguardiente", "Ron Medellín", "Nucita", "Chocolatina Jet",
+    "Bocadillo", "Arequipe", "Papas Margarita", "Detodito", "Choclitos", "Galletas Festival",
+    "Saltín Noel", "Ducales", "Supercoco", "Boli", "Frutiño", "Milo", "Café Sello Rojo",
+    "Coca-Cola", "Juan Valdez", "Frisby", "El Corral", "Tiendas D1", "Éxito", "Olímpica", "Rappi",
+    "Nequi", "Avianca", "Servientrega", "Bancolombia", "Crem Helado", "Manimoto", "Barrilete",
+    "Vive 100", "Gansito"
   ],
   "Carnaval y fiestas": [
-    "Marimonda", "Garabato", "Monocuco", "Reina del Carnaval", "Rey Momo", "Joselito Carnaval",
-    "Batalla de Flores", "Congo", "Negrita Puloy", "El Torito", "Letanías", "Maicena",
-    "Comparsa", "Carroza", "Disfraz", "Antifaz", "Guacherna", "Verbena", "Palco", "Confeti",
-    "Corraleja", "Festival Vallenato", "Feria de Cali", "Feria de las Flores", "Novena",
+    "Marimonda", "Garabato", "Reina del Carnaval", "Rey Momo", "Joselito Carnaval",
+    "Batalla de Flores", "Maicena", "Comparsa", "Carroza", "Disfraz", "Antifaz", "Verbena", "Palco",
+    "Confeti", "Corraleja", "Festival Vallenato", "Feria de Cali", "Feria de las Flores", "Novena",
     "Pesebre", "Noche de Velitas", "Año Viejo", "Las doce uvas", "Quinceañera", "Matrimonio",
     "Baby shower", "Piñata", "Halloween", "Día de la Madre", "Semana Santa", "Primera comunión",
-    "Amor y amistad", "Reinado de belleza", "Cumpleaños", "Serenata", "Pólvora"
+    "Amor y amistad", "Reinado de belleza", "Cumpleaños", "Serenata", "Pólvora", "Desfile",
+    "Navidad", "Reyes Magos", "Grado", "Torta", "Globos", "Regalo"
   ],
   "Música y baile": [
-    "Vallenato", "Champeta", "Cumbia", "Porro", "Mapalé", "Salsa", "Merengue", "Reguetón",
-    "Bachata", "Ranchera", "Bullerengue", "Fandango", "Bolero", "Rock", "Tango", "Acordeón",
-    "Caja vallenata", "Guacharaca", "Gaita", "Tambora", "Maracas", "Flauta de millo", "Guitarra",
-    "Piano", "Trompeta", "Batería", "Violín", "Picó", "Micrófono", "Karaoke", "Audífonos",
-    "Concierto", "Papayera", "Mariachis", "Discoteca", "La gota fría", "La pollera colorá",
-    "Colombia tierra querida", "En Barranquilla me quedo", "Rebelión", "Waka Waka",
-    "La bicicleta", "Himno Nacional", "Despacito"
+    "Vallenato", "Champeta", "Cumbia", "Mapalé", "Salsa", "Merengue", "Reguetón", "Bachata",
+    "Ranchera", "Bolero", "Rock", "Tango", "Acordeón", "Caja vallenata", "Guacharaca", "Gaita",
+    "Maracas", "Guitarra", "Piano", "Trompeta", "Batería", "Violín", "Picó", "Micrófono", "Karaoke",
+    "Audífonos", "Concierto", "Papayera", "Mariachis", "Discoteca", "La gota fría",
+    "La pollera colorá", "Colombia tierra querida", "En Barranquilla me quedo", "Rebelión",
+    "Waka Waka", "La bicicleta", "Himno Nacional", "Despacito", "Tambor", "Parlante", "Orquesta",
+    "Coro"
   ],
   "Palabras costeñas": [
-    "Bololó", "Cipote", "Corroncho", "Vaina", "Pechiche", "Cachaco", "Mamagallista",
-    "Ñapa", "Pelao", "Embolatar", "Perrenque", "Machucar", "Avispao", "Llave mía", "Maluquera",
-    "Sofoco", "Patatús", "Zaperoco", "Bochinche", "Parranda", "Guachafita", "Lambón",
-    "Encaramarse", "Chécheres", "Rebusque", "Totazo", "Mello", "Guayabo", "Bacano",
-    "Cógela suave", "Qué pecao", "Tragao", "Espeluque", "Embarrada", "Pereque", "Fiar",
-    "Flojera", "Sereno", "Brisa", "Palo de agua", "Arroyo", "Cotorrear"
+    "Bololó", "Cipote", "Corroncho", "Vaina", "Pechiche", "Cachaco", "Ñapa", "Pelao", "Embolatar",
+    "Machucar", "Avispao", "Llave mía", "Maluquera", "Sofoco", "Patatús", "Bochinche", "Parranda",
+    "Lambón", "Encaramarse", "Chécheres", "Rebusque", "Totazo", "Guayabo", "Bacano", "Cógela suave",
+    "Qué pecao", "Embarrada", "Fiar", "Flojera", "Brisa", "Palo de agua", "Arroyo", "Mamar gallo",
+    "Eche", "Ajá", "Chévere"
   ],
   "Animales": [
-    "Iguana", "Burro", "Caimán", "Manatí", "Tití cabeciblanco", "Pelícano", "Gallinazo",
-    "Guacamaya", "Loro", "Gallo de pelea", "Gallina", "Mosquito", "Cucaracha", "Lagartija",
-    "Culebra", "Sapo", "Tortuga", "Tiburón", "Delfín", "Cangrejo", "Pulpo", "Camarón", "Perezoso",
-    "Mico", "Jaguar", "Chigüiro", "Cóndor", "Hipopótamo", "Vaca", "Caballo", "Cerdo", "Chivo",
-    "Perro criollo", "Gato", "Ratón", "Murciélago", "Elefante", "Jirafa", "León", "Pingüino",
-    "Mariposa", "Hormiga", "Colibrí", "Ballena"
+    "Iguana", "Burro", "Caimán", "Manatí", "Pelícano", "Gallinazo", "Guacamaya", "Loro",
+    "Gallo de pelea", "Gallina", "Mosquito", "Cucaracha", "Lagartija", "Culebra", "Sapo", "Tortuga",
+    "Tiburón", "Delfín", "Cangrejo", "Pulpo", "Camarón", "Perezoso", "Mico", "Jaguar", "Chigüiro",
+    "Cóndor", "Hipopótamo", "Vaca", "Caballo", "Cerdo", "Chivo", "Perro criollo", "Gato", "Ratón",
+    "Murciélago", "Elefante", "Jirafa", "León", "Pingüino", "Mariposa", "Hormiga", "Colibrí",
+    "Ballena", "Tigre"
   ],
   "Cosas de la casa": [
-    "Abanico", "Hamaca", "Mecedora", "Totuma", "Mochila", "Sombrero vueltiao", "Chinchorro",
-    "Nevera", "Aire acondicionado", "Olla a presión", "Colador de café", "Escoba", "Trapero",
-    "Machete", "Toldillo", "Almohada", "Espejo", "Control remoto", "Televisor", "Celular",
-    "Cargador", "Plancha", "Licuadora", "Molino de maíz", "Vela", "Bombillo", "Sombrilla", "Llaves",
+    "Abanico", "Hamaca", "Mecedora", "Totuma", "Mochila", "Sombrero vueltiao", "Nevera",
+    "Aire acondicionado", "Olla a presión", "Colador de café", "Escoba", "Trapero", "Machete",
+    "Toldillo", "Almohada", "Espejo", "Control remoto", "Televisor", "Celular", "Cargador",
+    "Plancha", "Licuadora", "Molino de maíz", "Vela", "Bombillo", "Sombrilla", "Llaves",
     "Cepillo de dientes", "Papel higiénico", "Jabón", "Balde", "Chancla", "Cortina", "Sofá",
     "Silla Rimax", "Vajilla", "Cuchara", "Termo", "Reloj", "Álbum de fotos", "Destapador",
-    "Lavadora", "Ducha"
+    "Lavadora", "Ducha", "Cama", "Ventana"
   ],
   "Oficios y personajes de barrio": [
     "Palenquera", "Mototaxista", "Tendero", "Vendedor de aguacates", "Pescador", "Profesora",
     "Médico", "Enfermera", "Abogado", "Policía", "Bombero", "Albañil", "Electricista", "Mecánico",
     "Peluquera", "Manicurista", "Barbero", "Costurera", "Celador", "Taxista", "Piloto", "Chef",
-    "Mesero", "Influencer", "Streamer", "Futbolista", "Árbitro", "Periodista", "Político",
-    "Cura", "Monja", "Odontólogo", "Veterinario", "Carpintero", "Panadero", "Lotero",
-    "Vendedor de tinto", "Domiciliario", "Salvavidas", "Actor", "Payaso", "Mago", "Suegra",
-    "Vecina chismosa"
+    "Mesero", "Influencer", "Futbolista", "Árbitro", "Periodista", "Político", "Cura", "Monja",
+    "Odontólogo", "Veterinario", "Carpintero", "Panadero", "Lotero", "Vendedor de tinto",
+    "Domiciliario", "Salvavidas", "Actor", "Payaso", "Mago", "Suegra", "Vecina chismosa",
+    "Presidente"
   ],
   "Deportes y juegos": [
     "Fútbol", "Béisbol", "Boxeo", "Ciclismo", "Baloncesto", "Voleibol", "Natación", "Patinaje",
-    "Atletismo", "Tenis", "Surf", "Kitesurf", "Karate", "Gimnasia", "Levantamiento de pesas",
-    "Fórmula 1", "Golf", "Microfútbol", "Bola de trapo", "Chequita", "Dominó", "Parqués",
-    "Tejo", "Billar", "Ajedrez", "Póker", "Bingo", "Lotería", "Trompo", "Yoyo", "Cometa",
-    "Bolita de uñita", "La lleva", "Escondidas", "Saltar lazo", "Videojuegos", "Rana",
-    "Junior de Barranquilla", "Selección Colombia", "Mundial de Fútbol", "Juegos Olímpicos",
-    "Penalti", "Tarjeta roja", "Fuera de lugar"
+    "Atletismo", "Tenis", "Surf", "Karate", "Gimnasia", "Levantamiento de pesas", "Fórmula 1",
+    "Golf", "Microfútbol", "Bola de trapo", "Dominó", "Parqués", "Tejo", "Billar", "Ajedrez",
+    "Póker", "Bingo", "Lotería", "Trompo", "Yoyo", "Cometa", "La lleva", "Escondidas",
+    "Saltar lazo", "Videojuegos", "Rana", "Junior de Barranquilla", "Selección Colombia",
+    "Mundial de Fútbol", "Juegos Olímpicos", "Penalti", "Tarjeta roja", "Fuera de lugar", "Canicas",
+    "Rompecabezas", "Stop"
   ],
   "Novelas, cine y televisión": [
-    "Yo soy Betty, la fea", "Pedro el Escamoso", "Café con aroma de mujer", "Escalona",
-    "Pasión de Gavilanes", "Sábados Felices", "Yo me llamo", "El Desafío", "La Voz Kids",
-    "Caracol Televisión", "Canal RCN", "Cien años de soledad", "Encanto", "El Chavo del 8",
-    "Rosario Tijeras", "Don Chinche", "La Casa de los Famosos", "MasterChef", "Los Simpson",
-    "El Rey León", "Titanic", "Harry Potter", "Star Wars", "Batman", "Superman", "El Hombre Araña",
-    "Toy Story", "Shrek", "Buscando a Nemo", "Frozen", "Barbie", "Avatar", "Rápidos y Furiosos",
-    "El Padrino", "Rocky", "E.T., el extraterrestre", "King Kong", "La Casa de Papel", "El Juego del Calamar",
-    "Friends", "Dragon Ball", "Mickey Mouse", "Netflix", "La Sirenita", "Blancanieves"
+    "Yo soy Betty, la fea", "Pedro el Escamoso", "Café con aroma de mujer", "Pasión de Gavilanes",
+    "Sábados Felices", "Yo me llamo", "El Desafío", "La Voz Kids", "Caracol Televisión",
+    "Canal RCN", "Cien años de soledad", "Encanto", "El Chavo del 8", "Rosario Tijeras",
+    "La Casa de los Famosos", "MasterChef", "Los Simpson", "El Rey León", "Titanic", "Harry Potter",
+    "Star Wars", "Batman", "Superman", "El Hombre Araña", "Toy Story", "Shrek", "Buscando a Nemo",
+    "Frozen", "Barbie", "Avatar", "Rápidos y Furiosos", "El Padrino", "Rocky",
+    "E.T., el extraterrestre", "King Kong", "La Casa de Papel", "El Juego del Calamar",
+    "Dragon Ball", "Mickey Mouse", "Netflix", "La Sirenita", "Blancanieves", "La rosa de Guadalupe",
+    "Tom y Jerry", "Popeye", "Coco"
   ]
 }
