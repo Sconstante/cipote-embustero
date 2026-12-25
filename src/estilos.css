@@ -119,6 +119,8 @@ main > p { text-align: center; text-wrap: pretty; }
 .salir { align-self: flex-start; min-height: 2.75rem; padding: 0 0.6rem 0 0; font-weight: 700; margin: -0.5rem 0 -0.75rem; }
 
 .acciones { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; margin-top: auto; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; }
+.dos .boton { min-height: 4.4rem; padding-inline: 0.7rem; }
 .fijas {
   position: sticky;
   bottom: 0;
@@ -353,6 +355,7 @@ details[open] summary::after { margin-top: 0.4rem; transform: rotate(225deg); }
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
+.voto .marimonda { flex: 1 1 12rem; min-height: 10rem; max-height: 24rem; }
 .nombres button[aria-pressed='true'] { background: var(--rojo); color: #fff; transform: rotate(-2deg); }
 
 /* --- Final --- */
@@ -361,6 +364,7 @@ details[open] summary::after { margin-top: 0.4rem; transform: rotate(225deg); }
 .culpables li { display: grid; justify-items: center; width: min(7.5rem, 45%); text-align: center; }
 .culpables li:only-child { width: 13rem; }
 .culpables .marimonda { width: 100%; animation: asomarse 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.culpables .parlante { width: 60%; }
 .culpables strong { max-width: 100%; font-size: 1.4rem; overflow-wrap: anywhere; }
 .culpables li:only-child strong { font-size: 2.2rem; }
 .destape {

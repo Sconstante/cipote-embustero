@@ -2,9 +2,10 @@ import type { ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Franja, Marimonda, Parlante, Sombrero } from './arte.tsx'
 import {
-  MIN_JUGADORES, alternarSenalado, avanzarReparto, cambiarConfig, cartaDe, categoriasActivas,
-  destapar, empezarRonda, ganaElGrupo, irAVotar, maxEmbusteros, puedeEmpezar,
-  type Baraja, type Carta, type Config, type Estado, type Fase, type Ronda,
+  MIN_JUGADORES, avanzarReparto, cambiarConfig, cartaDe, categoriasActivas, contarVotos, conteo,
+  embusterosVivos, empezarPartida, ganaElGrupo, maxEmbusteros, puedeEmpezar, sacar, seguir, senalar,
+  terminada, vivos, votar, votarADedo, votarEnSecreto,
+  type Baraja, type Carta, type Config, type Estado, type Fase, type Partida,
 } from './juego.ts'
 import palabras from './palabras.json'
 
@@ -14,14 +15,15 @@ const MS_DOBLE_TOQUE = 350
 type Pasar = (cambio: (e: Estado) => Estado) => void
 const irA = (fase: Fase) => (e: Estado): Estado => ({ ...e, fase })
 const reemplazar = (lista: string[], i: number, valor: string) => lista.map((x, j) => (j === i ? valor : x))
-const jugar = (e: Estado) => empezarRonda(e, BARAJA)
+const jugar = (e: Estado) => empezarPartida(e, BARAJA)
 
 export function App({ inicial, guardar }: { inicial: Estado; guardar: (e: Estado) => void }) {
   const [estado, pasar] = useState(inicial)
-  const { fase, ronda } = estado
+  const { fase, partida } = estado
   const pantalla =
     fase.tipo === 'reparto' ? `reparto-${fase.turno}`
     : fase.tipo === 'repaso' ? `repaso-${fase.quien}`
+    : fase.tipo === 'urna' ? `urna-${fase.votos.length}`
     : fase.tipo
 
   // Antes de pintar: si el sistema cierra la app justo después de un toque, ese toque ya quedó guardado.
@@ -55,7 +57,7 @@ export function App({ inicial, guardar }: { inicial: Estado; guardar: (e: Estado
     document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
   }, [pantalla])
 
-  if (fase.tipo === 'portada' || !ronda) {
+  if (fase.tipo === 'portada' || !partida) {
     return fase.tipo === 'config'
       ? <Configurar config={estado.config} pasar={pasar} />
       : <Portada pasar={pasar} />
@@ -64,28 +66,32 @@ export function App({ inicial, guardar }: { inicial: Estado; guardar: (e: Estado
     case 'config':
       return <Configurar config={estado.config} pasar={pasar} />
     case 'reparto': {
-      const siguiente = ronda.nombres[fase.turno + 1]
+      const siguiente = partida.nombres[fase.turno + 1]
       return (
         <Pantalla fase="reparto" pasar={pasar}>
           <Reparto
             key={fase.turno}
-            nombre={ronda.nombres[fase.turno]!}
-            carta={cartaDe(ronda, fase.turno)}
+            nombre={partida.nombres[fase.turno]!}
+            carta={cartaDe(partida, fase.turno)}
             boton={siguiente ? 'Ya la vi, taparla' : 'Ya la vi, ¡a jugar!'}
             alTerminar={() => pasar(avanzarReparto)}
           />
-          <p class="nota">Van {fase.turno + 1} de {ronda.nombres.length}</p>
+          <p class="nota">Van {fase.turno + 1} de {partida.nombres.length}</p>
         </Pantalla>
       )
     }
     case 'ronda':
-      return <EnRonda ronda={ronda} pasar={pasar} />
+      return <EnRonda partida={partida} pasar={pasar} />
     case 'repaso':
-      return <Repaso ronda={ronda} quien={fase.quien} pasar={pasar} />
+      return <Repaso partida={partida} quien={fase.quien} pasar={pasar} />
     case 'voto':
-      return <Voto ronda={ronda} senalados={fase.senalados} pasar={pasar} />
+      return <Voto partida={partida} fase={fase} pasar={pasar} />
+    case 'urna':
+      return <Urna key={fase.votos.length} partida={partida} van={fase.votos.length} pasar={pasar} />
+    case 'salida':
+      return <Salida partida={partida} votos={fase.votos} pasar={pasar} />
     case 'final':
-      return <Final ronda={ronda} senalados={fase.senalados} pasar={pasar} />
+      return <Final partida={partida} pasar={pasar} />
   }
 }
 
@@ -99,7 +105,7 @@ function Pantalla({ fase, pasar, children }: { fase: string; pasar?: Pasar; chil
           <>
             <button class="salir" onClick={() => dialogo.current?.showModal()}>Salir</button>
             <dialog ref={dialogo} aria-labelledby="titulo-salir">
-              <h2 id="titulo-salir">¿Dejan la ronda hasta aquí?</h2>
+              <h2 id="titulo-salir">¿Dejan la partida hasta aquí?</h2>
               <p>Esta palabra se pierde, pero los jugadores quedan guardados.</p>
               <button class="boton" onClick={() => dialogo.current?.close()}>Seguir jugando</button>
               <button class="enlace" onClick={() => pasar(irA({ tipo: 'config' }))}>Sí, salir</button>
@@ -129,7 +135,8 @@ function Portada({ pasar }: { pasar: Pasar }) {
           <li><b>Se pasan el celular.</b> Cada quien ve su palabra a escondidas. Todos tienen la misma, menos el embustero.</li>
           <li><b>Dan pistas.</b> Por turnos, cada uno dice algo relacionado con la palabra, sin decirla.</li>
           <li><b>El embustero se hace el loco.</b> Oye a los demás e inventa una pista que encaje.</li>
-          <li><b>Votan.</b> Si pillan a todos los embusteros, gana el grupo. Pero ojo: al embustero pillado le queda un chance de adivinar la palabra y llevarse la ronda.</li>
+          <li><b>Votan en cada ronda.</b> A dedo o en secreto. El más votado sale y el juego dice si era embustero.</li>
+          <li><b>¿Quién gana?</b> El grupo, si saca a todos los embusteros. Los embusteros, si quedan tantos como los demás. Pero ojo: al pillar al último, todavía pueden adivinar la palabra y llevarse la partida.</li>
         </ol>
         <button class="boton" onClick={() => dialogo.current?.close()}>¡Ajá, listo!</button>
       </dialog>
@@ -299,108 +306,184 @@ function Grande({ texto }: { texto: string }) {
   return <strong style={{ '--letras': letras }}>{texto}</strong>
 }
 
-function EnRonda({ ronda, pasar }: { ronda: Ronda; pasar: Pasar }) {
-  const n = ronda.embusteros.length
+function EnRonda({ partida, pasar }: { partida: Partida; pasar: Pasar }) {
+  const { nombres, fuera, empieza } = partida
+  const n = embusterosVivos(partida).length
   return (
     <Pantalla fase="ronda" pasar={pasar}>
       <Sombrero />
-      <h1 tabIndex={-1} class="turno sale"><small>Empieza</small> {ronda.nombres[ronda.empieza]}</h1>
+      <h1 tabIndex={-1} class="turno sale"><small>Ronda {fuera.length + 1}. Empieza</small> {nombres[empieza]}</h1>
       <p class="aviso">{n === 1 ? 'Hay 1 embustero entre ustedes.' : `Hay ${n} embusteros entre ustedes.`}</p>
+      {fuera.length > 0 && <p>Ya salieron: {fuera.map((j) => nombres[j]).join(', ')}.</p>}
       <ul class="consejos">
         <li>Por turnos, cada quien dice algo relacionado con la palabra, <b>sin decirla</b>.</li>
         <li>Ni tan claro que le soplen al embustero, ni tan raro que sospechen de ustedes.</li>
-        <li>Den dos o tres vueltas y voten.</li>
+        <li>Al terminar la vuelta, voten: <b>a dedo</b>, señalando todos a la vez, o <b>en secreto</b>, pasándose el celular.</li>
       </ul>
       <div class="acciones fijas">
-        <button class="boton grande" onClick={() => pasar(irAVotar)}>¡A votar!</button>
+        <div class="dos">
+          <button class="boton" onClick={() => pasar(votarADedo)}>Votar a dedo</button>
+          <button class="boton" onClick={() => pasar(votarEnSecreto)}>Votar en secreto</button>
+        </div>
         <button class="enlace" onClick={() => pasar(irA({ tipo: 'repaso', quien: null }))}>Se me olvidó mi palabra</button>
       </div>
     </Pantalla>
   )
 }
 
-function Repaso({ ronda, quien, pasar }: { ronda: Ronda; quien: number | null; pasar: Pasar }) {
+function Repaso({ partida, quien, pasar }: { partida: Partida; quien: number | null; pasar: Pasar }) {
   const volver = () => pasar(irA({ tipo: 'ronda' }))
   return (
     <Pantalla fase="reparto" pasar={pasar}>
       {quien === null ? (
         <>
           <h1 tabIndex={-1}>¿A quién se le olvidó?</h1>
-          <Nombres nombres={ronda.nombres} elegir={(j) => pasar(irA({ tipo: 'repaso', quien: j }))} />
+          <Nombres partida={partida} quienes={vivos(partida)} elegir={(j) => pasar(irA({ tipo: 'repaso', quien: j }))} />
           <div class="acciones"><button class="enlace" onClick={volver}>A nadie, volver</button></div>
         </>
       ) : (
-        <Reparto nombre={ronda.nombres[quien]!} carta={cartaDe(ronda, quien)} boton="Listo, volver al juego" alTerminar={volver} />
+        <Reparto nombre={partida.nombres[quien]!} carta={cartaDe(partida, quien)} boton="Listo, volver al juego" alTerminar={volver} />
       )}
     </Pantalla>
   )
 }
 
-function Nombres({ nombres, marcados, elegir }: {
-  nombres: string[]; marcados?: number[]; elegir: (j: number) => void
+function Nombres({ partida, quienes, marcado, elegir }: {
+  partida: Partida; quienes: number[]; marcado?: number | null; elegir: (j: number) => void
 }) {
   return (
     <div class="nombres">
-      {nombres.map((nombre, j) => (
-        <button key={j} aria-pressed={marcados?.includes(j)} onClick={() => elegir(j)}>{nombre}</button>
+      {quienes.map((j) => (
+        <button key={j} aria-pressed={marcado === undefined ? undefined : marcado === j} onClick={() => elegir(j)}>
+          {partida.nombres[j]}
+        </button>
       ))}
     </div>
   )
 }
 
-function Voto({ ronda, senalados, pasar }: { ronda: Ronda; senalados: number[]; pasar: Pasar }) {
-  const n = ronda.embusteros.length
-  const faltan = n - senalados.length
+function Voto({ partida, fase, pasar }: {
+  partida: Partida; fase: Extract<Fase, { tipo: 'voto' }>; pasar: Pasar
+}) {
+  const { candidatos, senalado, desempate } = fase
   return (
     <Pantalla fase="voto" pasar={pasar}>
-      <h1 tabIndex={-1}>{n === 1 ? '¿Quién es el embustero?' : '¿Quiénes son los embusteros?'}</h1>
+      <h1 tabIndex={-1}>{desempate ? '¡Empate!' : '¿Quién sale?'}</h1>
       <p>
-        Cuenten hasta tres y señalen todos a la vez. Marquen aquí
-        {n === 1 ? ' a quien tenga más votos.' : ` a las ${n} personas con más votos.`}
+        {desempate && 'Los empatados se defienden y se decide a dedo. '}
+        Cuenten hasta tres y señalen todos a la vez. Marquen aquí a quien tenga más votos. Si empatan, señalen otra vez.
       </p>
-      <Nombres nombres={ronda.nombres} marcados={senalados} elegir={(j) => pasar((e) => alternarSenalado(e, j))} />
+      <Nombres partida={partida} quienes={candidatos} marcado={senalado} elegir={(j) => pasar((e) => senalar(e, j))} />
       <div class="acciones fijas">
-        <button class="boton grande" disabled={faltan > 0} onClick={() => pasar(destapar)}>
-          {faltan > 0 ? (n === 1 ? 'Marquen a alguien' : `Falta marcar ${faltan}`) : 'Quitar la máscara'}
+        <button class="boton grande" disabled={senalado === null} onClick={() => pasar(sacar)}>
+          {senalado === null ? 'Marquen a alguien' : 'Quitarle la máscara'}
         </button>
-        <button class="enlace" onClick={() => pasar(irA({ tipo: 'ronda' }))}>Todavía no, seguir hablando</button>
+        {!desempate && <button class="enlace" onClick={() => pasar(irA({ tipo: 'ronda' }))}>Todavía no, seguir hablando</button>}
       </div>
     </Pantalla>
   )
 }
 
-function Final({ ronda, senalados, pasar }: { ronda: Ronda; senalados: number[]; pasar: Pasar }) {
-  const gano = ganaElGrupo(ronda, senalados)
+function Urna({ partida, van, pasar }: { partida: Partida; van: number; pasar: Pasar }) {
+  const [elegido, setElegido] = useState<number | null>(null)
+  const votantes = vivos(partida)
+  const votante = votantes[van]
+  if (votante === undefined) {
+    return (
+      <Pantalla fase="voto" pasar={pasar}>
+        <h1 tabIndex={-1}>Ya votaron todos</h1>
+        <p>Pongan el celular donde todos lo vean.</p>
+        <Marimonda />
+        <div class="acciones">
+          <button class="boton grande" onClick={() => pasar(contarVotos)}>Contar los votos</button>
+          <button class="enlace" onClick={() => pasar(votarEnSecreto)}>Votar de nuevo</button>
+        </div>
+      </Pantalla>
+    )
+  }
+  return (
+    <Pantalla fase="voto" pasar={pasar}>
+      <h1 tabIndex={-1} class="turno"><small>Pásale el celular a</small> {partida.nombres[votante]}</h1>
+      <p>Vota a escondidas: ¿quién es embustero?</p>
+      <Nombres partida={partida} quienes={votantes.filter((j) => j !== votante)} marcado={elegido} elegir={setElegido} />
+      <p class="nota">Va el voto {van + 1} de {votantes.length}</p>
+      <div class="acciones fijas">
+        <button
+          class="boton grande" disabled={elegido === null}
+          onClick={() => elegido !== null && pasar((e) => votar(e, elegido))}
+        >{elegido === null ? 'Marca a alguien' : 'Votar'}</button>
+        {van === 0
+          ? <button class="enlace" onClick={() => pasar(irA({ tipo: 'ronda' }))}>Todavía no, seguir hablando</button>
+          : <button class="enlace" onClick={() => pasar(votarEnSecreto)}>Empezar la votación de nuevo</button>}
+      </div>
+    </Pantalla>
+  )
+}
+
+function Salida({ partida, votos, pasar }: { partida: Partida; votos: number[]; pasar: Pasar }) {
+  const { nombres, embusteros, fuera } = partida
+  const quien = fuera[fuera.length - 1]!
+  const era = embusteros.includes(quien)
+  const acabo = terminada(partida)
+  const quedan = embusterosVivos(partida).length
+  return (
+    <Pantalla fase={era ? 'final pillado' : 'final volado'} pasar={pasar}>
+      <h1 tabIndex={-1}>{era ? '¡Era embustero!' : '¡No era embustero!'}</h1>
+      <ul class="culpables">
+        <li>
+          {era ? <Marimonda /> : <Parlante numero={quien + 1} />}
+          <strong>{nombres[quien]}</strong>
+        </li>
+      </ul>
+      {votos.length > 0 && (
+        <p><b>Votos:</b> {conteo(votos).map((c) => `${nombres[c.jugador]}: ${c.cuantos}`).join(' · ')}</p>
+      )}
+      {!acabo && (
+        <div class="destape">
+          <p><b>{quedan === 1 ? 'Queda 1 embustero' : `Quedan ${quedan} embusteros`}</b> entre {vivos(partida).length} jugadores.</p>
+          <p>Quien sale no da más pistas ni dice la palabra.</p>
+        </div>
+      )}
+      <div class="acciones">
+        <button class="boton grande" onClick={() => pasar(seguir)}>{acabo ? 'Ver quién ganó' : 'Siguiente ronda'}</button>
+      </div>
+    </Pantalla>
+  )
+}
+
+function Final({ partida, pasar }: { partida: Partida; pasar: Pasar }) {
+  const gano = ganaElGrupo(partida)
   const [mostrada, setMostrada] = useState(!gano)
-  const uno = ronda.embusteros.length === 1
+  const uno = partida.embusteros.length === 1
   return (
     <Pantalla fase={gano ? 'final pillado' : 'final volado'}>
       <h1 tabIndex={-1}>
         {gano ? (uno ? '¡Lo pillaron!' : '¡Los pillaron!') : (uno ? '¡Se les voló!' : '¡Se les volaron!')}
       </h1>
       <ul class="culpables">
-        {ronda.embusteros.map((j) => (
+        {partida.embusteros.map((j) => (
           <li key={j}>
             <Marimonda />
-            <strong>{ronda.nombres[j]}</strong>
-            {!uno && <small>{senalados.includes(j) ? 'Pillado' : 'Se voló'}</small>}
+            <strong>{partida.nombres[j]}</strong>
+            {!uno && <small>{partida.fuera.includes(j) ? 'Pillado' : 'Se voló'}</small>}
           </li>
         ))}
       </ul>
+      {!gano && <p>{uno ? <><b>Gana el embustero:</b> ya solo queda uno más.</> : <><b>Ganan los embusteros:</b> ya quedan tantos como los demás.</>}</p>}
       {mostrada ? (
         <div class="destape">
           <small>La palabra era</small>
-          <Grande texto={ronda.palabra} />
+          <Grande texto={partida.palabra} />
           {gano && <small>{uno ? '¿La adivinó? Entonces gana el embustero.' : '¿La adivinaron? Entonces ganan los embusteros.'}</small>}
         </div>
       ) : (
         <div class="destape">
-          <p><b>Queda un último chance.</b> {uno ? 'Si el embustero adivina' : 'Si alguno de los embusteros adivina'} la palabra en voz alta, se lleva la ronda.</p>
+          <p><b>Queda un último chance.</b> {uno ? 'Si el embustero adivina' : 'Si alguno de los embusteros adivina'} la palabra en voz alta, se lleva la partida.</p>
           <button class="boton" onClick={() => setMostrada(true)}>Mostrar la palabra</button>
         </div>
       )}
       <div class="acciones">
-        <button class="boton grande" onClick={() => pasar(jugar)}>Otra ronda</button>
+        <button class="boton grande" onClick={() => pasar(jugar)}>Otra partida</button>
         <button class="enlace" onClick={() => pasar(irA({ tipo: 'config' }))}>Cambiar jugadores o ajustes</button>
       </div>
     </Pantalla>
